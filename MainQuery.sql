@@ -54,4 +54,19 @@ VALUES
 ('testuser', 'TestPassword123');
 GO
 
+INSERT INTO Task (TaskOwnerID, TaskCategoryID ,TaskName, Status, TaskDescription, Deadline)
+VALUES
+(1, 1, 'Kodning', 0, 'Koda databas och C#', '2027-01-01 17:00:00'),
+(1, 2, 'Tandborstning', 1, 'Minst 2 minuter!', '2026-12-08 15:33:18'),
+(1, 3, 'Kodning igen', 0, 'Frontend utveckling.', '2029-01-01 17:00:00');
+GO
 
+
+SELECT
+TaskName,
+TaskCategory.CategoryName,
+Status,
+TaskDescription,
+Deadline
+FROM Task
+INNER JOIN TaskCategory ON Task.TaskCategoryID = TaskCategory.CategoryID;
